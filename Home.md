@@ -1,0 +1,18 @@
+Synthesizing Text from Lip Movements
+
+Pragathi Praveena (praveena@wisc.edu)
+Yogesh Chockalingam (ychockalinga@wisc.edu)
+Sukanya Venkataraman (venkatarama5@wisc.edu)
+
+Traditionally synthesizing text from lip movements has been done by applying various vision
+algorithms, such as feature extraction (from images) and optical flow/movement estimation (for
+feature extraction from videos). With the recent advent of neural networks, various deep
+learning architectures have been applied to automate the process. We propose a combination
+of the two: preprocessing video frames using existing vision pipelines, and training classifiers
+on this to recognize words and/or sentences.
+Within this context, we also wish to explore the use of traditional vision algorithms in
+processing pipeline: Do vision algorithms play any significance? Can we improve the
+accuracy/reduce resource consumption (such as time taken to train a model) by using them?
+What exactly are the features of an image/video that a neural network learns, and how can we
+improve upon these? Or can we use the vision algorithms to make predictions after or in
+combination with the outcome of a neural network’s prediction?
