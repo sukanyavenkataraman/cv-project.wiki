@@ -30,3 +30,18 @@ We acquired the following four datasets for training and testing the implementat
 
 [The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/)
 
+### State-of-art 
+
+[Combining Residual Networks with LSTMs for Lipreading](https://arxiv.org/abs/1703.04105)
+
+Analyzing videos for the purpose of understanding lip movements requires both spatial and temporal understanding of the data. 
+
+### Implementation
+
+Data preparation
+
+In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. 
+
+### Results
+### Difficulties
+### Change in direction
