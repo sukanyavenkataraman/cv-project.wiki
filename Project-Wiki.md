@@ -19,7 +19,11 @@ combination with the outcome of a neural network’s prediction?
 
 ## Implementing state-of-art
 
-### Datasets
+[Combining Residual Networks with LSTMs for Lipreading](https://arxiv.org/abs/1703.04105)
+
+Analyzing videos for the purpose of understanding lip movements requires both spatial and temporal understanding of the data. 
+
+## Datasets
 We acquired the following four datasets for training and testing the implementation. The first three datasets require consent.
 
 [Lip Reading in the Wild](http://www.robots.ox.ac.uk/~vgg/data/lip_reading/)
@@ -30,18 +34,12 @@ We acquired the following four datasets for training and testing the implementat
 
 [The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/)
 
-### State-of-art 
+## Implementation
 
-[Combining Residual Networks with LSTMs for Lipreading](https://arxiv.org/abs/1703.04105)
-
-Analyzing videos for the purpose of understanding lip movements requires both spatial and temporal understanding of the data. 
-
-### Implementation
-
-Data preparation
+### Data preparation
 
 In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. 
 
-### Results
-### Difficulties
-### Change in direction
+## Results
+## Difficulties
+## Change in direction
