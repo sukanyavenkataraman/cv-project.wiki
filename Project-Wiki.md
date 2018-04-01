@@ -38,7 +38,7 @@ We acquired the following four datasets for training and testing the implementat
 
 ### Data preparation
 
-In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. 
+In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this applications, all we require is a bounding box for the face. The second step is to detect key facial features. We use dlib's facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. 
 
 ## Results
 ## Difficulties
