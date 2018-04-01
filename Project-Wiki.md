@@ -16,3 +16,9 @@ accuracy/reduce resource consumption (such as time taken to train a model) by us
 What exactly are the features of an image/video that a neural network learns, and how can we
 improve upon these? Or can we use the vision algorithms to make predictions after or in
 combination with the outcome of a neural network’s prediction?
+
+## Implementing state-of-art
+
+### Datasets
+We acquired four datasets.
+[Lip Reading in the Wild](http://www.robots.ox.ac.uk/~vgg/data/lip_reading/)
