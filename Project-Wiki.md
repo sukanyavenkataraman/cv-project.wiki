@@ -20,5 +20,13 @@ combination with the outcome of a neural network’s prediction?
 ## Implementing state-of-art
 
 ### Datasets
-We acquired four datasets.
+We acquired the following four datasets for training and testing the implementation. The first three datasets require consent.
+
 [Lip Reading in the Wild](http://www.robots.ox.ac.uk/~vgg/data/lip_reading/)
+
+[Multi-View Lip Reading Sentences](http://www.robots.ox.ac.uk/~vgg/data/lip_reading_sentences/)
+
+[AVICAR12 audiovisual speech in moving cars](http://ifp-08.ifp.uiuc.edu/protected/)
+
+[The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/)
+
