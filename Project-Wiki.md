@@ -44,6 +44,8 @@ In the preprocessing step, we discard the redundant information in the video and
 
 We implemented two state-of-art networks for Lipreading - https://arxiv.org/pdf/1703.04105.pdf and https://arxiv.org/abs/1611.01599. We also implemented a combination of the two networks: we took the spatial feature learning from the first paper, and combined it with the temporal feature learning from the second paper.
 
+Our code can be found on - https://github.com/sukanyavenkataraman/cv-project
+
 ## Results
 
 1. Successfully built a data pipeline that takes videos, crops the mouth and feeds that into the machine learning pipeline
