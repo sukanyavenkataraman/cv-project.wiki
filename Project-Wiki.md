@@ -42,7 +42,7 @@ In the preprocessing step, we discard the redundant information in the video and
 
 ### State-of-art
 
-We implemented two state-of-art networks for Lipreading - https://arxiv.org/pdf/1703.04105.pdf and https://arxiv.org/abs/1611.01599. We also implemented a combination of the two networks - We took the spatial feature learning from the first paper, and combined it with the temporal feature learning from the second paper.
+We implemented two state-of-art networks for Lipreading - https://arxiv.org/pdf/1703.04105.pdf and https://arxiv.org/abs/1611.01599. We also implemented a combination of the two networks: we took the spatial feature learning from the first paper, and combined it with the temporal feature learning from the second paper.
 
 ## Results
 
