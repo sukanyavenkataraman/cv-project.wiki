@@ -36,7 +36,7 @@ We tested the model and our hypothesis on the following datasets:
 ## Implementation
 
 ### Proposed Architecture
-
+![Model](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/model.png)
 
 ### Data preparation
 
