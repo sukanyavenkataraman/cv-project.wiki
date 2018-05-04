@@ -17,6 +17,16 @@ What exactly are the features of an image/video that a neural network learns, an
 improve upon these? Or can we use the vision algorithms to make predictions after or in
 combination with the outcome of a neural network’s prediction?
 
+## Motivation
+* **Interpretability**
+1. Better understanding and control over what features should be used for learning
+2. Easier to debug
+
+* **Lip reading** 
+1. In combination with speech – Better interpretation by augmenting video and audio streams.
+2. Independently – Useful in cases when sounds are difficult to decode (noisy environment, multiple speakers)
+
+
 ## Implementing state-of-art
 
 [Combining Residual Networks with LSTMs for Lipreading](https://arxiv.org/abs/1703.04105)
