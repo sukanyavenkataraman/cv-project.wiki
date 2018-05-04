@@ -26,21 +26,10 @@ combination with the outcome of a neural network’s prediction?
 1. In combination with speech – Better interpretation by augmenting video and audio streams.
 2. Independently – Useful in cases when sounds are difficult to decode (noisy environment, multiple speakers)
 
-
-## Implementing state-of-art
-
-[Combining Residual Networks with LSTMs for Lipreading](https://arxiv.org/abs/1703.04105)
-
-Analyzing videos for the purpose of understanding lip movements requires both spatial and temporal understanding of the data. 
-
 ## Datasets
-We acquired the following four datasets for training and testing the implementation. The first three datasets required consent.
+We tested the model and our hypothesis on the following datasets:
 
-[Lip Reading in the Wild](http://www.robots.ox.ac.uk/~vgg/data/lip_reading/)
-
-[Multi-View Lip Reading Sentences](http://www.robots.ox.ac.uk/~vgg/data/lip_reading_sentences/)
-
-[AVICAR12 audiovisual speech in moving cars](http://ifp-08.ifp.uiuc.edu/protected/)
+[AV Letters Database](http://www.ee.surrey.ac.uk/Projects/LILiR/datasets/avletters1/index.html)
 
 [The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/)
 
