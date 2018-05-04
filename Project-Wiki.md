@@ -18,11 +18,11 @@ improve upon these? Or can we use the vision algorithms to make predictions afte
 combination with the outcome of a neural network’s prediction?
 
 ## Motivation
-* **Interpretability**
+**Interpretability**
 1. Better understanding and control over what features should be used for learning
 2. Easier to debug
 
-* **Lip reading** 
+**Lip reading** 
 1. In combination with speech – Better interpretation by augmenting video and audio streams.
 2. Independently – Useful in cases when sounds are difficult to decode (noisy environment, multiple speakers)
 
