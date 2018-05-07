@@ -34,7 +34,7 @@ We tested the model and our hypothesis on the following datasets:
 
 ## State-of-art
 ![Model](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/lipnet.PNG)
-Depicted above is the architecture of the state of the art. The following are the main components:
+Depicted above is the architecture of the [state of the art](https://arxiv.org/pdf/1703.04105.pdf) inspired from [LipNet](https://arxiv.org/pdf/1611.01599.pdf). The following are the main components:
 
 **1. Facial landmarks and data augmentation:**
 
@@ -42,7 +42,7 @@ Depicted above is the architecture of the state of the art. The following are th
 
 **2. Spatio-temporal front-end**
 
-   Since lip reading needs a sequence of frames to analyze and detect the spoken word, we need not only the    spatial components of the image, but also these components across time. These features are extracted using a 3D convolutional network.
+   Since lip reading needs a sequence of frames to analyze and detect the spoken word, we need not only the    spatial components of the image, but also these components across time. These features are extracted using a 3D [convolutional network](https://en.wikipedia.org/wiki/Convolutional_neural_network).
 
 **3. Residual Network**
 
@@ -50,7 +50,7 @@ Depicted above is the architecture of the state of the art. The following are th
 
 **4. Bidirectional LSTM back-end with Connectionist Temporal Classification (CTC) loss.**
 
-The process of detecting the spoken word over time manifests as a time series problem and hence we use a recurrent neural network as the last layer. We use dual bidirectional LSTM layers and use the CTC loss over the outputs. The main advantage of CTC loss is that we don't have to align the frames and the spoken word in the training data. You can read more about CTC loss 
+The process of detecting the spoken word over time manifests as a time series problem and hence we use a recurrent neural network as the last layer. We use dual bidirectional LSTM layers and use the CTC loss over the outputs. The main advantage of CTC loss is that we don't have to align the frames and the spoken word in the training data. You can read more about CTC loss [here](https://medium.com/corti-ai/ctc-networks-and-language-models-prefix-beam-search-explained-c11d1ee23306) and [here](https://gab41.lab41.org/speech-recognition-you-down-with-ctc-8d3b558943f0)
 
 ## Implementation
 
@@ -65,19 +65,19 @@ In addition to that, we also replace the LSTM layer with a GRU layer as the numb
 
 ### Data preparation
 
-In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this application, all we require is a bounding box for the face. The second step is to detect key facial features. We use dlib's facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. There is potential to use the landmarks for the mouth (and jaw) to track movement across frames for alternate algorithms. 
+In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this application, all we require is a bounding box for the face. The second step is to detect key facial features. We use [dlib's](http://dlib.net/) facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. There is potential to use the landmarks for the mouth (and jaw) to track movement across frames for alternate algorithms. 
 
 ### State-of-art
 
-We implemented two state-of-art networks for Lipreading - https://arxiv.org/pdf/1703.04105.pdf and https://arxiv.org/abs/1611.01599. We also implemented a combination of the two networks: we took the spatial feature learning from the first paper, and combined it with the temporal feature learning from the second paper.
-
-Our code can be found on - https://github.com/sukanyavenkataraman/cv-project
-
-## Results
+## Experiments
 
 1. Successfully built a data pipeline that takes videos, crops the mouth and feeds that into the machine learning pipeline
 2. Implemented the state-of-art as well as variations of it
 
-## Difficulties
+## Conclusions
 
-We had two main challenges: the state-of-art neural network was complex (Time distributed convolutional layers in combination with bidirectional LSTMs), and the size of data was huge (GRID was a 70GB corpus). Thus, we weren't able to successfully train the neural network on the entire data and report the train and test accuracies. Added to this, the loss function used during training, CTC (Connectionist Temporal Classification) doesn't give good results for small amounts of data, or long time sequences (GRID was 75 frames per video). 
+## Difficulties and Challenges
+
+We had two main challenges: the state-of-art neural network was complex (Time distributed convolutional layers in combination with bidirectional LSTMs), and the size of data was huge (GRID was a 70GB corpus). Thus, we weren't able to successfully train the neural network on the entire data and report the train and test accuracies. Added to this, the loss function used during training, CTC (Connectionist Temporal Classification) doesn't give good results for small amounts of data, or long time sequences (GRID was 75 frames per video).
+
+## Future Work
