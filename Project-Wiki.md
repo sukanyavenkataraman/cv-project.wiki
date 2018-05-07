@@ -19,10 +19,10 @@ improve upon these? Or can we use the vision algorithms to make predictions afte
 combination with the outcome of a neural network’s prediction?
 
 ## Motivation
-###Merits of Computer Vision algorithms
+### Merits of Computer Vision algorithms
 Extracting features using traditional computer vision algorithms such as optical flow, give us better understanding and control over model training. We can debug better and perform faster, well informed iterations (as opposed to blind hyper parameter tuning) to produce (hopefully!) better results.  
 
-###Lip reading
+### Lip reading
 Lip reading is not just an extremely interesting technical problem to solve, but also has a ton of applications, such as using it in combination with speech to improve speech to text translations and using it standalone in environments when speech data is noisy (for eg., multiple speakers). Additionally, it is also a perfect application to test our overall goal of merits of computer vision algorithms - features for lip reading are (mostly) limited to lip and jaw movements, thus reducing the amount of feature engineering we might need to do.
 
 ## Datasets
@@ -31,6 +31,25 @@ We tested the model and our hypothesis on the following datasets:
 [AV Letters Database](http://www.ee.surrey.ac.uk/Projects/LILiR/datasets/avletters1/index.html) - 10 speakers, 26 letters (of the English alphabet)
 
 [The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/) - 37 speakers, English sentences (6 words)
+
+## State-of-art
+![Model](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/lipnet.PNG)
+Depicted above is the architecture of the state of the art. The following are the main components:
+
+1. Facial landmarks and data augmentation:
+
+   Used to detect the facial key points and isolate only those points around the lips, jaw and chin. Augmentation  is used to increase the robustness of the network.
+
+2. Spatiotemporal front-end
+
+   Since lip reading needs a sequence of frames to analyze and detect the spoken word, we need not only the    spatial components of the image, but also these components across time. These features are extracted using a 3D convolutional network.
+
+3. Residual Network
+
+   This is an off the shelf 34-layer ResNet used to better extract features from the input frames.
+
+4. Bidirectional LSTM back-end with Connectionist Temporal Classification (CTC) loss.
+   a. The process of detecting the spoken word over time manifests as a time series problem and hence we use a recurrent neural network as the last layer. We use dual bidirectional LSTM layers and use the CTC loss over the outputs. The main advantage of CTC loss is that we don't have to align the frames and the spoken word in the training data.
 
 ## Implementation
 
