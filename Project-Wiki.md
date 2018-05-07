@@ -2,6 +2,7 @@
 
 _Pragathi Praveena, Yogesh Chockalingam, Sukanya Venkataraman_
 
+"Analyze merits of traditional computer vision techniques within the deep learning pipeline in the context of synthesizing text from lip movements"
 
 Traditionally synthesizing text from lip movements has been done by applying various vision
 algorithms, such as feature extraction (from images) and optical flow/movement estimation (for
@@ -10,7 +11,7 @@ learning architectures have been applied to automate the process. We propose a c
 of the two: preprocessing video frames using existing vision pipelines, and training classifiers
 on this to recognize words and/or sentences.
 
-Within this context, we also wish to explore the use of traditional vision algorithms in
+Within this context, we also wish to explore the merits of traditional vision algorithms in
 processing pipeline: Do vision algorithms play any significance? Can we improve the
 accuracy/reduce resource consumption (such as time taken to train a model) by using them?
 What exactly are the features of an image/video that a neural network learns, and how can we
@@ -18,20 +19,18 @@ improve upon these? Or can we use the vision algorithms to make predictions afte
 combination with the outcome of a neural network’s prediction?
 
 ## Motivation
-**Interpretability**
-1. Better understanding and control over what features should be used for learning
-2. Easier to debug
+###Merits of Computer Vision algorithms
+Extracting features using traditional computer vision algorithms such as optical flow, give us better understanding and control over model training. We can debug better and perform faster, well informed iterations (as opposed to blind hyper parameter tuning) to produce (hopefully!) better results.  
 
-**Lip reading** 
-1. In combination with speech – Better interpretation by augmenting video and audio streams.
-2. Independently – Useful in cases when sounds are difficult to decode (noisy environment, multiple speakers)
+###Lip reading
+Lip reading is not just an extremely interesting technical problem to solve, but also has a ton of applications, such as using it in combination with speech to improve speech to text translations and using it standalone in environments when speech data is noisy (for eg., multiple speakers). Additionally, it is also a perfect application to test our overall goal of merits of computer vision algorithms - features for lip reading are (mostly) limited to lip and jaw movements, thus reducing the amount of feature engineering we might need to do.
 
 ## Datasets
 We tested the model and our hypothesis on the following datasets:
 
-[AV Letters Database](http://www.ee.surrey.ac.uk/Projects/LILiR/datasets/avletters1/index.html)
+[AV Letters Database](http://www.ee.surrey.ac.uk/Projects/LILiR/datasets/avletters1/index.html) - 10 speakers, 26 letters (of the English alphabet)
 
-[The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/)
+[The GRID audiovisual sentence corpus](http://spandh.dcs.shef.ac.uk/gridcorpus/) - 37 speakers, English sentences (6 words)
 
 ## Implementation
 
