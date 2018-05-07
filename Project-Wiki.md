@@ -40,16 +40,18 @@ Depicted above is the architecture of the state of the art. The following are th
 
    Used to detect the facial key points and isolate only those points around the lips, jaw and chin. Augmentation  is used to increase the robustness of the network.
 
-2. Spatiotemporal front-end
+2. Spatio-temporal front-end
 
    Since lip reading needs a sequence of frames to analyze and detect the spoken word, we need not only the    spatial components of the image, but also these components across time. These features are extracted using a 3D convolutional network.
 
 3. Residual Network
 
-   This is an off the shelf 34-layer ResNet used to better extract features from the input frames.
+   This is an off the shelf 34-layer [ResNet](https://arxiv.org/pdf/1512.03385.pdf) used to better extract features from the input frames.
 
 4. Bidirectional LSTM back-end with Connectionist Temporal Classification (CTC) loss.
-   a. The process of detecting the spoken word over time manifests as a time series problem and hence we use a recurrent neural network as the last layer. We use dual bidirectional LSTM layers and use the CTC loss over the outputs. The main advantage of CTC loss is that we don't have to align the frames and the spoken word in the training data.
+
+
+   The process of detecting the spoken word over time manifests as a time series problem and hence we use a recurrent neural network as the last layer. We use dual bidirectional LSTM layers and use the CTC loss over the outputs. The main advantage of CTC loss is that we don't have to align the frames and the spoken word in the training data. You can read more about CTC loss 
 
 ## Implementation
 
