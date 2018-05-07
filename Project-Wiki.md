@@ -56,24 +56,3 @@ Our code can be found on - https://github.com/sukanyavenkataraman/cv-project
 ## Difficulties
 
 We had two main challenges: the state-of-art neural network was complex (Time distributed convolutional layers in combination with bidirectional LSTMs), and the size of data was huge (GRID was a 70GB corpus). Thus, we weren't able to successfully train the neural network on the entire data and report the train and test accuracies. Added to this, the loss function used during training, CTC (Connectionist Temporal Classification) doesn't give good results for small amounts of data, or long time sequences (GRID was 75 frames per video). 
-
-## Change in direction
-
-Given the complexity of state-of-art neural network, and the size of data, we have decided to go from implementing a simple machine learning models on smaller data sets, to then training the more complex state-of-art. The simpler models also give us more scope for augmenting data using computer vision techniques. The following is our proposal -
-
-Of all the datasets we came across in LipReading literature, we have picked out the following 4 -
-
-1. AVLetter (http://www.ee.surrey.ac.uk/Projects/LILiR/datasets/avletters1/index.html) - For alphabets
-2. AVICAR - For digits
-3. BBC TV (Lip reading in the Wild)- For words
-4. GRID - For sentences
-
-We then plan to test the above 4 with the following machine learning models -
-1. Linear regression, SVM
-2. http://ieeexplore.ieee.org/document/982900/ - Hidden markov models (CTC is essentially an advanced version of this)
-3. Neural networks (already implemented)
-
-To augment/extract features from data, we plan to determine the optical flow across frames in a video.
-
-Another feature we wish to learn is start and end of words in a video, which believe will be useful when progressing from learning words to learning sentences.
-
