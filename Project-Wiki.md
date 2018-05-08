@@ -113,6 +113,10 @@ Please note that for this dataset, WER and CER are the same since we have only a
 ### GRID
 We extracted sparse and dense optical flow vectors between frames, and fed them as features to the RNN. For the sparse optical flow, we used dlib to extract the key points.
 
+The evolution of the predicted output for a test phrase(ground truth 'lay red at r two please') is:
+
+![Epoch 1](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif0.gif) ![Epoch 7](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif6.gif) ![Epoch 9](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif8.gif) ![Epoch 12](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif11.gif) ![Epoch 18](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif17.gif)![Epoch 26](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif25.gif) ![Epoch 71](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif70.gif) ![Epoch 151](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif150.gif) 
+
 Metric/Architecture | Ours-Sparse Optical Flow | Ours-Dense Optical Flow | State-of-art
 --- | --- | --- | ---
 Number of hyper parameters | __1.6 Million__ | 20 Million | 23 Million
