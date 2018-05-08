@@ -148,3 +148,7 @@ However, we do introduce the complexities that come with feature engineering (in
 We had two main challenges: the state-of-art neural network was complex (Time distributed convolutional layers in combination with bidirectional LSTMs), and the size of data was huge (GRID was a 70GB corpus). Thus, we weren't able to successfully train the neural network on the entire data and report the train and test accuracies. Added to this, the loss function used during training, CTC (Connectionist Temporal Classification) doesn't give good results for small amounts of data, or long time sequences (GRID was 75 frames per video).
 
 ## Future Work
+* Tuning optical flow features using PCA and Eigen space mapping.
+* Training on multiple speakers.
+* Data augmentation: Incorporating other feature points including the lower jaws and chin.
+* Other applications – Action recognition in videos, summarizing videos e.g. generating highlights of matches and lectures.
