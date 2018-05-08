@@ -2,7 +2,7 @@
 
 _Pragathi Praveena, Yogesh Chockalingam, Sukanya Venkataraman_
 
-"Analyze merits of traditional computer vision techniques within the deep learning pipeline in the context of synthesizing text from lip movements"
+**Analyze merits of traditional computer vision techniques within the deep learning pipeline in the context of synthesizing text from lip movements**
 
 Traditionally synthesizing text from lip movements has been done by applying various vision
 algorithms, such as feature extraction (from images) and optical flow/movement estimation (for
@@ -67,14 +67,21 @@ In addition to that, we also replace the LSTM layer with a GRU layer as the numb
 
 In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this application, all we require is a bounding box for the face. The second step is to detect key facial features. We use [dlib's](http://dlib.net/) facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. There is potential to use the landmarks for the mouth (and jaw) to track movement across frames for alternate algorithms. 
 
-### State-of-art
-
 ## Experiments
 
-1. Successfully built a data pipeline that takes videos, crops the mouth and feeds that into the machine learning pipeline
-2. Implemented the state-of-art as well as variations of it
+We both our architecture, and the state-of-the-art on the two data sets - AVLetters and GRID, and used the following metrics for comparison -
 
-## Conclusions
+1. CTC Loss (Validation + Training)- As explained above
+2. Word/Character error rate - The fraction of character/word substitutions, insertions and deletions to the number of characters/words in the sentence
+3. Bilingual Evaluation Understudy (BLEU) - A modified form of precision that compares the model output with reference output. Read more [here](https://en.wikipedia.org/wiki/BLEU)
+
+### AVLETTERS
+Metric/Architecture | Our architecture | Baseline
+--- | --- | ---
+Number of hyper parameters | __20 Million__ | 23 Million
+Time per epoch | __~20 s__ | ~40 s
+
+Since we replace the spatio-temporal front end and resnet with optical flow vectors, our architecture has lesser number of hyper parameters to tune, and reduces the training time per epoch by half.
 
 ## Difficulties and Challenges
 
