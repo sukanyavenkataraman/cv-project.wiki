@@ -34,6 +34,7 @@ We tested the model and our hypothesis on the following datasets:
 
 ## State-of-art
 ![Model](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/lipnet.PNG)
+
 Depicted above is the architecture of the [state of the art](https://arxiv.org/pdf/1703.04105.pdf) inspired from [LipNet](https://arxiv.org/pdf/1611.01599.pdf). The following are the main components:
 
 **1. Facial landmarks and data augmentation:**
@@ -59,13 +60,28 @@ The process of detecting the spoken word over time manifests as a time series pr
 
 The diagram above depicts our modifications atop the original architecture.  
 
-The convolutional neural net served to extract features from the input frames. These contributed to roughly 20M of the 23M parameters in the architecture and adds a lot of complexity. We propose to replace the entire convolutional network by performing optical flow and passing the flow vectors to the recurrent neural network.  
+The convolutional neural net served to extract features from the input frames. These contributed to roughly 20M of the 23M parameters in the architecture and adds a lot of complexity. We propose to replace the entire convolutional network by performing optical flow (described below) and passing the flow vectors to the recurrent neural network.  
 
 In addition to that, we also replace the LSTM layer with a GRU layer as the number of parameters is lesser for a GRU layer and hence it's less prone to over-fitting.
 
 ### Data preparation
 
 In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this application, all we require is a bounding box for the face. The second step is to detect key facial features. We use [dlib's](http://dlib.net/) facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. There is potential to use the landmarks for the mouth (and jaw) to track movement across frames for alternate algorithms. 
+
+### Optical Flow
+![Optical Flow](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/of.png)
+
+[Optical Flow](https://en.wikipedia.org/wiki/Optical_flow) is used to obtain the distribution of apparent velocities of objects. We use it to extract features as only the points moving between adjacent frames contribute to the word being spoken and these are calculated using optical flow, giving us the flow vectors.  
+
+We use two variants of optical flow: 
+
+**1. Sparse optical flow**
+
+We extract the keypoints using dlib and track only these points.  
+
+**2. Dense optical flow**
+
+In cases where we are not able to extract the keypoints using dlib, we used dense optical flow. This involves tracking all the pixels in the image. While computationally expensive when compared to optical flow, this allows us to extract more features from the frames. 
 
 ## Experiments
 
