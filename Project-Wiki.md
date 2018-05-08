@@ -107,7 +107,7 @@ The metrics are calculated on a validation set
 
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_bleu.PNG)
 
-The state-of-art consistenly beats our architecture in terms of BLEU and CER. The difference is, however, negligible.
+The state-of-art consistently beats our architecture in terms of BLEU and CER. The difference is, however, negligible.
 Please note that for this dataset, WER and CER are the same since we have only alphabets to predict.
 
 ### GRID
@@ -115,7 +115,13 @@ We extracted sparse and dense optical flow vectors between frames, and fed them 
 
 The evolution of the predicted output for a test phrase(ground truth 'lay red at r two please') is:
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif0.gif" width="180" height="144" title="Epoch 1">
-![Epoch 7](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif6.gif) ![Epoch 9](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif8.gif) ![Epoch 12](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif11.gif) ![Epoch 18](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif17.gif)![Epoch 26](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif25.gif) ![Epoch 71](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif70.gif) ![Epoch 151](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif150.gif) 
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif6.gif" width="180" height="144" title="Epoch 7">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif8.gif" width="180" height="144" title="Epoch 9">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif11.gif" width="180" height="144" title="Epoch 12">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif17.gif" width="180" height="144" title="Epoch 18">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif25.gif" width="180" height="144" title="Epoch 26">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif70.gif" width="180" height="144" title="Epoch 71">
+<img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif150.gif" width="180" height="144" title="Epoch 151">
 
 Metric/Architecture | Ours-Sparse Optical Flow | Ours-Dense Optical Flow | State-of-art
 --- | --- | --- | ---
