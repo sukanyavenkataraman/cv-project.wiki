@@ -34,7 +34,6 @@ We tested the model and our hypothesis on the following datasets:
 
 ## State-of-art
 ![Model](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/lipnet.PNG)
-
 Depicted above is the architecture of the [state of the art](https://arxiv.org/pdf/1703.04105.pdf) inspired from [LipNet](https://arxiv.org/pdf/1611.01599.pdf). The following are the main components:
 
 **1. Facial landmarks and data augmentation:**
@@ -60,7 +59,7 @@ The process of detecting the spoken word over time manifests as a time series pr
 
 The diagram above depicts our modifications atop the original architecture.  
 
-The convolutional neural net served to extract features from the input frames. These contributed to roughly 20M of the 23M parameters in the architecture and adds a lot of complexity. We propose to replace the entire convolutional network by performing optical flow (described below) and passing the flow vectors to the recurrent neural network.  
+The convolutional neural net served to extract features from the input frames. These contributed to roughly 20M of the 23M parameters in the architecture and adds a lot of complexity. We propose to replace the entire convolutional network by performing optical flow and passing the flow vectors to the recurrent neural network.  
 
 In addition to that, we also replace the LSTM layer with a GRU layer as the number of parameters is lesser for a GRU layer and hence it's less prone to over-fitting.
 
@@ -68,37 +67,90 @@ In addition to that, we also replace the LSTM layer with a GRU layer as the numb
 
 In the preprocessing step, we discard the redundant information in the video and focus on the mouth region. For this we use facial landmarks. Facial landmarks is a subset of the shape prediction problem. A shape predictor gets key points of interest along the shape. The first step here is to detect the face. In this application, all we require is a bounding box for the face. The second step is to detect key facial features. We use [dlib's](http://dlib.net/) facial landmark detector. This pre-trained facial landmark detector trained on [iBUG 300-W dataset](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) is used to estimate the location of 68 points that map to facial structures on the face. Points 49 to 68 correspond to the mouth region. The extremes of the landmark points are used to generate a bounding box for the mouth regions. There is potential to use the landmarks for the mouth (and jaw) to track movement across frames for alternate algorithms. 
 
-### Optical Flow
-![Optical Flow](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/of.png)
-
-[Optical Flow](https://en.wikipedia.org/wiki/Optical_flow) is used to obtain the distribution of apparent velocities of objects. We use it to extract features as only the points moving between adjacent frames contribute to the word being spoken and these are calculated using optical flow, giving us the flow vectors.  
-
-We use two variants of optical flow: 
-
-**1. Sparse optical flow**
-
-We extract the keypoints using dlib and track only these points.  
-
-**2. Dense optical flow**
-
-In cases where we are not able to extract the keypoints using dlib, we used dense optical flow. This involves tracking all the pixels in the image. While computationally expensive when compared to optical flow, this allows us to extract more features from the frames. 
-
 ## Experiments
 
 We both our architecture, and the state-of-the-art on the two data sets - AVLetters and GRID, and used the following metrics for comparison -
 
-1. CTC Loss (Validation + Training)- As explained above
-2. Word/Character error rate - The fraction of character/word substitutions, insertions and deletions to the number of characters/words in the sentence
-3. Bilingual Evaluation Understudy (BLEU) - A modified form of precision that compares the model output with reference output. Read more [here](https://en.wikipedia.org/wiki/BLEU)
+1. CTC Loss (Validation + Training)- As explained above. Smaller the loss, better the model.
+2. Word/Character error rate - The fraction of character/word substitutions, insertions and deletions to the number of characters/words in the sentence. Smaller the error rate, better the model.
+3. Bilingual Evaluation Understudy (BLEU) - A modified form of precision that compares the model output with reference output. Read more [here](https://en.wikipedia.org/wiki/BLEU). Larger the metric, better the model.
 
 ### AVLETTERS
-Metric/Architecture | Our architecture | Baseline
+We extracted dense optical flow vectors between frames, and fed them as features to the RNN.
+
+Metric/Architecture | Ours | State-of-art
 --- | --- | ---
 Number of hyper parameters | __20 Million__ | 23 Million
 Time per epoch | __~20 s__ | ~40 s
 
 Since we replace the spatio-temporal front end and resnet with optical flow vectors, our architecture has lesser number of hyper parameters to tune, and reduces the training time per epoch by half.
 
+#### CTC loss
+![Training Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_tl.png) 
+
+![Validation Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_vl.png)
+
+*<loss>_of refers to our proposed model*
+*loss refers to the state-of-art*
+
+We perform better than the state-of-art in terms of training loss. However, both architectures begin over fitting by the 50th epoch, as can be observed by the increase in validation loss. This is because AVLetters is a small dataset (780 points) and the task itself (learning letters) is simple(r).
+
+#### WER, CER, BLEU
+The metrics are calculated on a validation set
+
+![CER](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_cer.png)
+
+![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_bleu.PNG)
+
+
+*loss_of refers to our proposed model*
+*loss refers to the state-of-art*
+
+The state-of-art consistenly beats our architecture in terms of BLEU and CER. The difference is, however, negligible.
+Please note that for this dataset, WER and CER are the same since we have only alphabets to predict.
+
+### GRID
+We extracted sparse and dense optical flow vectors between frames, and fed them as features to the RNN. For the sparse optical flow, we used dlib to extract the key points.
+
+Metric/Architecture | Ours-Sparse Optical Flow | Ours-Dense Optical Flow | State-of-art
+--- | --- | --- | ---
+Number of hyper parameters | __1.6 Million__ | 20 Million | 23 Million
+Time per epoch | __~20 s__ | ~40 s | ~60 s
+
+Similar to AVLetters, we have lesser number of parameters to train, and our training time per epoch is lesser as well. Sparse optical flow features are particularly optimised for these metrics.
+
+#### CTC Loss
+![Training Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_tl.png) 
+
+![Validation Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_vl.png)
+
+*<loss>_sparse_of refers to sparse optical flow vectors + RNN*
+*<loss>_sparse_of refers to dense optical flow vectors + RNN*
+*loss_orig refers to the state-of-art model*
+
+While the state-of-art beats our proposed model (with both sparse and dense optical flow), our model eventually achieves the same training and validation losses. However, considering that learning sentences is a fairly complex task, we don't overfit.
+
+#### WER, CER, BLEU
+All 3 metrics are calculated on a validation set
+
+![CER](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_cer.png)
+
+![WER](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_wer.png)
+
+![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_bleu.PNG)
+
+
+*loss_sparse_of refers to sparse optical flow*
+*loss_sparse_of refers to dense optical flow*
+*loss_orig refers to the state-of-art model*
+
+The state-of-art consistenly beats our architecture in terms of BLEU, CER and WER. The difference is, again, negligible. It is also interesting to note that dense optical flow vectors do better than sparse optical flow, an indication that we miss out on some features by only taking dlib's key points.
+
+## Conclusions
+Using optical flow vectors as features increases the interpret-ability and speed for training, while reducing the number of parameters to train and produces comparable training and validation losses.
+
+However, we do introduce the complexities that come with feature engineering (insufficiency of features, different feature combinations, etc.). We also don't beat the state-of-art when it comes to metrics like WER, CER and BLEU.
+  
 ## Difficulties and Challenges
 
 We had two main challenges: the state-of-art neural network was complex (Time distributed convolutional layers in combination with bidirectional LSTMs), and the size of data was huge (GRID was a 70GB corpus). Thus, we weren't able to successfully train the neural network on the entire data and report the train and test accuracies. Added to this, the loss function used during training, CTC (Connectionist Temporal Classification) doesn't give good results for small amounts of data, or long time sequences (GRID was 75 frames per video).
