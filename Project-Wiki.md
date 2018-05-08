@@ -78,6 +78,10 @@ We both our architecture, and the state-of-the-art on the two data sets - AVLett
 ### AVLETTERS
 We extracted dense optical flow vectors between frames, and fed them as features to the RNN.
 
+The evolution of the predicted output for a test letter (ground truth letter M) is:
+
+![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif0.gif) 
+
 Metric/Architecture | Ours | State-of-art
 --- | --- | ---
 Number of hyper parameters | __20 Million__ | 23 Million
