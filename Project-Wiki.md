@@ -103,11 +103,6 @@ The metrics are calculated on a validation set
 
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_bleu.PNG)
 
-
-*metric_of refers to our proposed model*
-
-*metric refers to the state-of-art*
-
 The state-of-art consistenly beats our architecture in terms of BLEU and CER. The difference is, however, negligible.
 Please note that for this dataset, WER and CER are the same since we have only alphabets to predict.
 
@@ -140,13 +135,6 @@ All 3 metrics are calculated on a validation set
 ![WER](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_wer.png)
 
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_bleu.PNG)
-
-
-*metric_sparse_of refers to sparse optical flow*
-
-*metric_dense_of refers to dense optical flow*
-
-*metric_orig refers to the state-of-art model*
 
 The state-of-art consistenly beats our architecture in terms of BLEU, CER and WER. The difference is, again, negligible. It is also interesting to note that dense optical flow vectors do better than sparse optical flow, an indication that we miss out on some features by only taking dlib's key points.
 
