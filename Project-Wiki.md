@@ -90,7 +90,8 @@ Since we replace the spatio-temporal front end and resnet with optical flow vect
 
 ![Validation Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_vl.png)
 
-*<loss>_of refers to our proposed model*
+*loss_of refers to our proposed model*
+
 *loss refers to the state-of-art*
 
 We perform better than the state-of-art in terms of training loss. However, both architectures begin over fitting by the 50th epoch, as can be observed by the increase in validation loss. This is because AVLetters is a small dataset (780 points) and the task itself (learning letters) is simple(r).
@@ -103,8 +104,9 @@ The metrics are calculated on a validation set
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_bleu.PNG)
 
 
-*loss_of refers to our proposed model*
-*loss refers to the state-of-art*
+*metric_of refers to our proposed model*
+
+*metric refers to the state-of-art*
 
 The state-of-art consistenly beats our architecture in terms of BLEU and CER. The difference is, however, negligible.
 Please note that for this dataset, WER and CER are the same since we have only alphabets to predict.
@@ -124,8 +126,8 @@ Similar to AVLetters, we have lesser number of parameters to train, and our trai
 
 ![Validation Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_vl.png)
 
-*<loss>_sparse_of refers to sparse optical flow vectors + RNN*
-*<loss>_sparse_of refers to dense optical flow vectors + RNN*
+*loss_sparse_of refers to sparse optical flow vectors + RNN*
+*loss_sparse_of refers to dense optical flow vectors + RNN*
 *loss_orig refers to the state-of-art model*
 
 While the state-of-art beats our proposed model (with both sparse and dense optical flow), our model eventually achieves the same training and validation losses. However, considering that learning sentences is a fairly complex task, we don't overfit.
@@ -140,9 +142,11 @@ All 3 metrics are calculated on a validation set
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_bleu.PNG)
 
 
-*loss_sparse_of refers to sparse optical flow*
-*loss_sparse_of refers to dense optical flow*
-*loss_orig refers to the state-of-art model*
+*metric_sparse_of refers to sparse optical flow*
+
+*metric_dense_of refers to dense optical flow*
+
+*metric_orig refers to the state-of-art model*
 
 The state-of-art consistenly beats our architecture in terms of BLEU, CER and WER. The difference is, again, negligible. It is also interesting to note that dense optical flow vectors do better than sparse optical flow, an indication that we miss out on some features by only taking dlib's key points.
 
