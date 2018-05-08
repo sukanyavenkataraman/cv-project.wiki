@@ -80,7 +80,7 @@ We extracted dense optical flow vectors between frames, and fed them as features
 
 The evolution of the predicted output for a test letter (ground truth letter M) is:
 
-![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif0.gif) 
+![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif0.gif) ![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif1.gif) ![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif2.gif) ![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif5.gif) ![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif31.gif) ![Epoch 0](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/av_ezgif.com-video-to-gif170.gif) 
 
 Metric/Architecture | Ours | State-of-art
 --- | --- | ---
