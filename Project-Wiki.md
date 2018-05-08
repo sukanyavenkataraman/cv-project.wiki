@@ -75,7 +75,7 @@ We both our architecture, and the state-of-the-art on the two data sets - AVLett
 2. Word/Character error rate - The fraction of character/word substitutions, insertions and deletions to the number of characters/words in the sentence. Smaller the error rate, better the model.
 3. Bilingual Evaluation Understudy (BLEU) - A modified form of precision that compares the model output with reference output. Read more [here](https://en.wikipedia.org/wiki/BLEU). Larger the metric, better the model.
 
-### AVLETTERS
+### AVLetters
 We extracted dense optical flow vectors between frames, and fed them as features to the RNN.
 
 The evolution of the predicted output for a test letter (ground truth letter M) is:
@@ -114,7 +114,7 @@ Please note that for this dataset, WER and CER are the same since we have only a
 We extracted sparse and dense optical flow vectors between frames, and fed them as features to the RNN. For the sparse optical flow, we used dlib to extract the key points.
 
 The evolution of the predicted output for a test phrase(ground truth 'lay red at r two please') is:
-<center>
+
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif0.gif" width="180" height="144" title="Epoch 1">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif6.gif" width="180" height="144" title="Epoch 7">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif8.gif" width="180" height="144" title="Epoch 9">
@@ -123,14 +123,15 @@ The evolution of the predicted output for a test phrase(ground truth 'lay red at
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif25.gif" width="180" height="144" title="Epoch 26">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif70.gif" width="180" height="144" title="Epoch 71">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif150.gif" width="180" height="144" title="Epoch 151">
-</center>
+
+
 
 Metric/Architecture | Ours-Sparse Optical Flow | Ours-Dense Optical Flow | State-of-art
 --- | --- | --- | ---
 Number of hyper parameters | __1.6 Million__ | 20 Million | 23 Million
 Time per epoch | __~20 s__ | ~40 s | ~60 s
 
-Similar to AVLetters, we have lesser number of parameters to train, and our training time per epoch is lesser as well. Sparse optical flow features are particularly optimised for these metrics.
+Similar to AVLetters, we have lesser number of parameters to train, and our training time per epoch is lesser as well. Sparse optical flow features are particularly optimized for these metrics.
 
 #### CTC Loss
 ![Training Loss](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_tl.png) 
@@ -152,7 +153,7 @@ All 3 metrics are calculated on a validation set
 
 ![BLEU](https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_bleu.PNG)
 
-The state-of-art consistenly beats our architecture in terms of BLEU, CER and WER. The difference is, again, negligible. It is also interesting to note that dense optical flow vectors do better than sparse optical flow, an indication that we miss out on some features by only taking dlib's key points.
+The state-of-art consistently beats our architecture in terms of BLEU, CER and WER. The difference is, again, negligible. It is also interesting to note that dense optical flow vectors do better than sparse optical flow, an indication that we miss out on some features by only taking dlib's key points.
 
 ## Conclusions
 Using optical flow vectors as features increases the interpret-ability and speed for training, while reducing the number of parameters to train and produces comparable training and validation losses.
