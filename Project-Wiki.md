@@ -114,7 +114,7 @@ Please note that for this dataset, WER and CER are the same since we have only a
 We extracted sparse and dense optical flow vectors between frames, and fed them as features to the RNN. For the sparse optical flow, we used dlib to extract the key points.
 
 The evolution of the predicted output for a test phrase(ground truth 'lay red at r two please') is:
-
+<center>
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif0.gif" width="180" height="144" title="Epoch 1">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif6.gif" width="180" height="144" title="Epoch 7">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif8.gif" width="180" height="144" title="Epoch 9">
@@ -123,6 +123,7 @@ The evolution of the predicted output for a test phrase(ground truth 'lay red at
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif25.gif" width="180" height="144" title="Epoch 26">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif70.gif" width="180" height="144" title="Epoch 71">
 <img src="https://github.com/sukanyavenkataraman/cv-project/blob/master/Images/grid_ezgif.com-video-to-gif150.gif" width="180" height="144" title="Epoch 151">
+</center>
 
 Metric/Architecture | Ours-Sparse Optical Flow | Ours-Dense Optical Flow | State-of-art
 --- | --- | --- | ---
